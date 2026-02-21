@@ -1,11 +1,13 @@
 from database import db
 from flask_login import UserMixin
 
+
 class User(db.Model, UserMixin):
+    # id (int), username (string), password (string), role (string)
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password = db.Column(db.String(120), nullable=False)
+    role = db.Column(db.String(80), nullable=False, default="user")
 
     def __repr__(self):
-        return f'<User {self.username}>'
-
+        return f"<User {self.username}>"
